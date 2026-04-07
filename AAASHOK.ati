@@ -1,0 +1,88 @@
+// NOTE: no concatonating empty strings. ""
+// Note: [] -> L1 is an error, use ClrLst L1
+// Note:
+Define BackScreen(txt,backTo)
+    Menu(txt,"Back",backTo,"Quit",Quit)
+ClrHome 
+Lbl Home
+Menu("AAASHOK 4/2/26", "Bash", Bash, "Quit", Quit)
+Lbl Bash 
+Menu("Bash", "Table Bash", Table Bash, "Back", Home,"Quit", Quit)
+Lbl Bash End Screen 
+BackScreen("Bash end Screen", Bash)
+Lbl Table Bash
+Define MAX_TABLE_BASH_VARIABLE 3
+Define Table_Bash_Variables Str1
+Define Table_Bash_Expression Str2 
+Define Debug(x)
+    //Disp f"x={x}"
+    //Pause
+Define IfIsInt(x)
+    If abs(round(x,0)-x)<.000001
+// Note: this overrides the value of I. 
+Define ReplaceStrs(Arg,Source,Replace,returnStr)
+    ClrHome
+    ClrAllLists
+    1->I
+    inString(Source,Arg[1])->J
+    If J
+        Replace[J]->returnStr
+    Else 
+        Arg[1]->returnStr
+    For(I,2,length(Arg))
+        inString(Source,Arg[I])->J
+        If J
+            returnStr+Replace[J]->returnStr
+        Else 
+            returnStr+Arg[I]->returnStr
+Define InitBash()
+    Disp f"Max {MAX_TABLE_BASH_VARIABLE} variables" 
+    Input "Variables: ",Table_Bash_Variables
+    Disp "Expression" 
+    Input Table_Bash_Expression 
+    ReplaceStrs(Table_Bash_Expression,Table_Bash_Variables,"ABCDEFGHIJKLMNOPQRSTUVWXYZ",Str3)
+    Debug(Str3)
+    For(I,1,length(Table_Bash_Variables))
+        ClrHome
+        Disp f"Low<={Table_Bash_Variables[I]}<= High"
+        Input "Low: ",X 
+        X->L1(I)
+        Input "High: ",X 
+        X->L2(I)
+    Debug(L1)
+    Debug(L2)
+    For(I,length(Table_Bash_Variables)+1,MAX_TABLE_BASH_VARIABLE)
+        0->L1(I)
+        0->L2(I)
+InitBash()
+1->X
+For(A,L1(1),L2(1))
+    For(B,L1(2),L2(2))
+        For(C,L1(3),L2(3))
+            expr(Str3)->Z
+            IfIsInt(Z)
+                f"{Table_Bash_Variables[1]}={A}"->Str4
+                Z->L3(X)
+                A->L4(X)
+                B->L5(X)
+                C->L6(X)
+                X+1->X
+                For(I,2,length(Table_Bash_Variables))
+                    Str4+f",{Table_Bash_Variables[I]}={{A,B,C}(I)}"->Str4
+                Disp Str4+f",Ans={Z}"
+                Pause
+Pause
+Goto Bash End Screen
+Define Ranged_Table_Bash_Start G
+Lbl Positive Table Bash
+Ranged_Table_Bash_Start->1 
+Lbl Whole Table Bash
+Ranged_Table_Bash_Start->0  
+Lbl Ranged Table Bash
+InitBash()
+// sqrt(38-2A^2-3B^2)
+// (A+2x)^2 + (B+X)^2 = (C+3x)^2
+
+Stop 
+Lbl Quit
+Stop
